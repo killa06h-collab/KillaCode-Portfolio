@@ -551,3 +551,49 @@ footer p {
 .ff-note{font-size:13px;margin-top:12px}
 .ff-case a:focus-visible,.ff-preview:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
 @media(max-width:650px){.ff-feature,.ff-gallery,.ff-details{grid-template-columns:1fr}.ff-case{padding:36px 18px 60px}}
+
+/* Compact FlipFlow previews; original image links remain full size. */
+.ff-feature {
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px;
+}
+.ff-feature .project-info { min-width: 0; padding: 16px; }
+.ff-preview {
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    border-radius: 6px;
+}
+.ff-preview img {
+    max-height: 280px;
+    object-fit: contain;
+}
+.ff-hero-image {
+    max-width: 750px;
+    max-height: 460px;
+    object-fit: contain;
+    margin-inline: auto;
+    background: #17151e;
+}
+.ff-case section[aria-label="Dashboard screenshot"] .ff-note {
+    max-width: 750px;
+    margin-inline: auto;
+}
+.ff-gallery {
+    max-width: 800px;
+    margin-inline: auto;
+    gap: 20px;
+}
+.ff-gallery figure { padding: 12px; }
+.ff-gallery img {
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    background: #17151e;
+}
+@media (max-width: 650px) {
+    .ff-feature { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 8px; }
+    .ff-feature .project-info { padding: 12px; }
+    .ff-gallery { grid-template-columns: minmax(0, 1fr); }
+    .ff-gallery figure { width: 100%; max-width: 440px; margin-inline: auto; }
+}
